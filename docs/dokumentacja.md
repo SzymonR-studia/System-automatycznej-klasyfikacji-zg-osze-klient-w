@@ -47,9 +47,44 @@ streamlit run src/app.py
 
 Użytkownik wpisuje treść zgłoszenia po angielsku. Aplikacja wyświetla przewidywaną kategorię po polsku. Jeśli zapisany model nie zwraca etykiet z aktualnego zestawu 35 intencji, aplikacja prosi o ponowny trening.
 
+## Ewaluacja 
+
+A1 
+Tak. Nasz model TF-IDF + Logistic Regression uzyskał wynik macro F1 0,8897, natomiast baseline słów kluczowych osiągnął 0,1372. Obie metody oceniono na tym samym zbiorze testowym, liczącym 1400 wiadomości. Sprawdziliśmy również, że między zbiorem treningowym i testowym nie ma wspólnych tekstów. Działania wykonane w train_model.py
+
+A2
+Tak. Wszystkie kroki przeszły.
+
+A3
+Tak. 
+Ziarno 0: Macro F1 = 0.8890, Accuracy = 0.8879
+Ziarno 1: Macro F1 = 0.8890, Accuracy = 0.8879
+Ziarno 2: Macro F1 = 0.8890, Accuracy = 0.8879
+Ziarno 3: Macro F1 = 0.8890, Accuracy = 0.8879
+Ziarno 4: Macro F1 = 0.8883, Accuracy = 0.8871
+
+WYNIKI: [0.8890192605666256, 0.888961307461968, 0.8890192605666256, 0.888961307461968, 0.8883460623558077]
+Najgorszy: 0.8883460623558077
+Mediana: 0.888961307461968
+Najlepszy: 0.8890192605666256
+
+A4
+Tak. W projekcie zastosowano prosty punkt odniesienia w postaci baseline'u słów kluczowych. Obie metody oceniono na dokładnie tych samych 1400 wiadomościach testowych. Model TF-IDF + Logistic Regression uzyskał macro F1 = 0,8897, natomiast baseline słów kluczowych = 0,1372. Działania wykonane w train_model.py
+
+A5
+Nie wiemy. Wiadomości dotyczące spraw spoza wybranych 35 intencji, niejednoznaczne, zbyt krótkie lub napisane w innym języku prowadzą do błędnej klasyfikacji.
+
+## Wymagania niefunkcjonalne
+
+B2 
+1:Podane zostały cyfry 123456789. Aplikacja wyświetla przewidywaną kategorie losowo a powinna wyświetlać błąd czego nie zaimplementowaliśmy. 
+2:Zostało wysłane puste pole odpowiedzi. Aplikacja informuje o błędzie wiadomością "Wpisz treść zgłoszenia."
+3:Podane zostało zdanie "I lost my shoe". Aplikacja wyświetla przewidywaną kategorie losowo z wyniku braku zabezpieczeń przed niepowiązanymi z bankowością wiadomościami.
+
 ## Wyniki
 
 | Metoda | Accuracy | Macro F1 |
 |---|---:|---:|
 | TF-IDF + Logistic Regression | 0,8886 | 0,8897 |
 | Baseline słów kluczowych | 0,1129 | 0,1372 |
+
