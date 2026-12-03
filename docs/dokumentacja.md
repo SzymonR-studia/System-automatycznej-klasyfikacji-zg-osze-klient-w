@@ -4,6 +4,10 @@
 
 Projekt klasyfikuje anglojęzyczne zgłoszenia klientów banku do jednej z 35 wybranych intencji Banking77. Ma wspierać wstępną segregację wiadomości przez pracowników obsługi klienta.
 
+## Dlaczego ta metoda?
+
+Wybraliśmy metodę TF-IDF połączoną z Logistic Regression, ponieważ pozwala ona przekształcać wiadomości tekstowe na reprezentację liczbową i klasyfikować je na podstawie poznanych zależności między treścią a kategorią. Bez tej metody musielibyśmy polegać na ręcznym przypisywaniu kategorii lub prostych regułach słów kluczowych, które mogą nie rozpoznawać wiadomości sformułowanych na różne sposoby.
+
 ## Dane
 
 Źródłem danych jest publiczny zbiór [Banking77](https://huggingface.co/datasets/PolyAI/banking77), zawierający zgłoszenia klientów i etykiety intencji. Projekt obejmuje kategorie związane z kartami, płatnościami i wypłatami, przelewami oraz doładowaniami. Pełna lista wybranych intencji znajduje się w [zakresie intencji](zakres-intencji.md).
@@ -88,3 +92,12 @@ B2
 | TF-IDF + Logistic Regression | 0,8886 | 0,8897 |
 | Baseline słów kluczowych | 0,1129 | 0,1372 |
 
+## Co radzi praktyk?
+
+Materiał: Martin Zinkevich, *Rules of Machine Learning*, Google – wstęp oraz sekcja „Before Machine Learning”, reguły 1–3. https://developers.google.com/machine-learning/guides/rules-of-ml
+
+Co radzi praktyk: Autor zaleca, aby nie stosować uczenia maszynowego na siłę, jeśli prostsze reguły są wystarczające. Zwraca jednak uwagę, że rozbudowane reguły mogą być trudne w utrzymaniu i aktualizowaniu, dlatego przy dostępności odpowiednich danych warto rozważyć zastosowanie uczenia maszynowego.
+
+Jak to wygląda w naszym projekcie: Naszym punktem odniesienia była metoda oparta na słowach kluczowych, która osiągnęła Macro-F1 na poziomie 0,1372. Model TF-IDF + Logistic Regression uzyskał wynik 0,8897 na tym samym zbiorze testowym, co pokazuje przewagę podejścia opartego na uczeniu maszynowym w naszym zadaniu.
+
+Nasza decyzja: Pozostawiliśmy model TF-IDF + Logistic Regression jako główną metodę klasyfikacji, ponieważ osiągnął znacznie lepszy wynik niż metoda bazowa. Keyword baseline zachowaliśmy jako punkt odniesienia do oceny skuteczności naszego rozwiązania.
